@@ -1,0 +1,69 @@
+import java.util.Scanner;
+
+public class GradeCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=========================================");
+        System.out.println("      STUDENT GRADE CALCULATOR           ");
+        System.out.println("=========================================");
+
+        // 1. Input: Ask for the total number of subjects
+        System.out.print("Enter the total number of subjects: ");
+        int totalSubjects = scanner.nextInt();
+
+        // Validate that subject count is valid
+        if (totalSubjects <= 0) {
+            System.out.println("Invalid number of subjects. Exiting program.");
+            return;
+        }
+
+        int totalMarks = 0;
+
+        // 2. Input: Take marks obtained (out of 100) in each subject
+        for (int i = 1; i <= totalSubjects; i++) {
+            while (true) {
+                System.out.print("Enter marks obtained in Subject " + i + " (out of 100): ");
+                int marks = scanner.nextInt();
+
+                // Validation to make sure marks are realistic
+                if (marks >= 0 && marks <= 100) {
+                    totalMarks += marks;
+                    break; // Valid input, move to next subject
+                } else {
+                    System.out.println("Invalid input! Marks must be between 0 and 100. Try again.");
+                }
+            }
+        }
+
+        // 3. Calculate Average Percentage
+        double averagePercentage = (double) totalMarks / totalSubjects;
+
+        // 4. Grade Calculation: Assign grades based on the average percentage
+        String grade;
+        if (averagePercentage >= 90) {
+            grade = "A+ (Excellent)";
+        } else if (averagePercentage >= 80) {
+            grade = "A (Very Good)";
+        } else if (averagePercentage >= 70) {
+            grade = "B (Good)";
+        } else if (averagePercentage >= 60) {
+            grade = "C (Satisfactory)";
+        } else if (averagePercentage >= 50) {
+            grade = "D (Pass)";
+        } else {
+            grade = "F (Fail)";
+        }
+
+        // 5. Display Results: Show total marks, average percentage, and grade
+        System.out.println("\n=========================================");
+        System.out.println("                RESULTS                  ");
+        System.out.println("=========================================");
+        System.out.println("Total Marks Obtained: " + totalMarks + " / " + (totalSubjects * 100));
+        System.out.printf("Average Percentage:   %.2f%%\n", averagePercentage);
+        System.out.println("Assigned Grade:       " + grade);
+        System.out.println("=========================================");
+
+        scanner.close();
+    }
+}
